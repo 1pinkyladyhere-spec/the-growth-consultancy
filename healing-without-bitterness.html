@@ -14,16 +14,40 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weigh
 @media(max-width:850px){.head{flex-direction:column;align-items:flex-start;padding:16px 0;gap:7px}}@media(max-width:650px){.wrap{width:calc(100% - 32px)}.head{padding:13px 0;gap:5px}.brand{font-size:16px}nav{gap:6px 14px;font-size:12px}nav a{padding:5px 0}.hero{padding:48px 0 54px}.hero-art{margin-top:28px}.hero h1{font-size:clamp(2.25rem,8vw,3.6rem)}.section{padding:42px 0}.resources{grid-template-columns:1fr}.resource{padding:19px}}
 .hero .breadcrumb{display:inline-block;color:var(--cream);font-size:.9rem;margin-bottom:24px;text-underline-offset:4px}
 .hero blockquote{max-width:740px;margin:24px 0 30px;padding-left:20px;border-left:2px solid var(--softgold);color:var(--softgold);font:clamp(1.3rem,2.5vw,1.85rem)/1.45 Georgia,"Times New Roman",serif}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 54px);
+}
+.hero-grid h1 { font-size: clamp(2.5rem, 4.5vw, 4.15rem); }
+.first-light {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .18);
+}
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid h1 { font-size: clamp(2.25rem, 8vw, 3.6rem); }
+}
 </style></head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap head"><a class="brand" href="/">THE GROWTH CONSULTANCY<span>BY ELLE LUNDY</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/speaking">Speaking</a><a href="/work-with-elle">Services</a><a class="current" href="/starting-point">Starting Point</a><a href="/books-resources">Books &amp; Resources</a><a href="/work-with-elle#inquiry">Contact</a></nav></div></header>
 <main id="main">
   <section class="hero">
-    <div class="wrap">
-      <a class="breadcrumb" href="/life-transitions">← Back to Life Transitions &amp; Healing</a>
-      <h1>Healing Without Bitterness™</h1>
-      <blockquote>Don't allow the emotions of this season to make decisions that compromise the life you're trying to create beyond it.</blockquote>
-      <a class="btn" href="/work-with-elle?interest=transition#inquiry">Connect With Elle</a>
+    <div class="wrap hero-grid">
+      <div class="hero-content">
+        <a class="breadcrumb" href="/life-transitions">← Back to Life Transitions &amp; Healing</a>
+        <h1>Healing Without Bitterness™</h1>
+        <blockquote>Don't allow the emotions of this season to make decisions that compromise the life you're trying to create beyond it.</blockquote>
+        <a class="btn" href="/work-with-elle?interest=transition#inquiry">Connect With Elle</a>
+      </div>
+      <img class="first-light" src="/first-light-after-the-storm.webp"
+           width="1536" height="1024" fetchpriority="high"
+           alt="Morning light breaks through storm clouds and catches a golden tree and its reflection in a still lake.">
     </div>
   </section>
   <section class="section">
