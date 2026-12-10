@@ -17,6 +17,11 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weigh
 footer{background:var(--deep);color:#e5dfd0;padding:22px 0;font-size:13px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.footer-links a{text-decoration:none}.footer-links a:hover{text-decoration:underline}
 @media(max-width:850px){.head{flex-direction:column;align-items:flex-start;padding:16px 0;gap:7px}}@media(max-width:650px){.wrap{width:calc(100% - 32px)}.head{min-height:auto;gap:5px;padding:13px 0}.brand{font-size:16px}nav{gap:6px 14px;font-size:12px}nav a{padding:5px 0}.hero{padding:45px 0 48px}h1{font-size:clamp(2.15rem,7vw,2.65rem)}.choices{padding:25px 0 42px}.choice-grid{grid-template-columns:1fr;gap:12px}.choice{min-height:0;padding:24px}.inquiry-section{padding:38px 0 50px}}
 @media(prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover,.choice:focus-visible{transform:none}}
+.inquiry-paths{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.inquiry-paths a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--green);font-weight:700;text-decoration:none}
+.inquiry-paths a:hover,.inquiry-paths a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#contact-form{scroll-margin-top:20px}
+@media(max-width:550px){.inquiry-paths a{width:100%}}
 </style></head>
 <body><a class="skip" href="#main">Skip to main content</a>
 <header><div class="wrap head"><a class="brand" href="/" aria-label="The Growth Consultancy homepage">THE GROWTH CONSULTANCY<span>BY ELLE LUNDY</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/speaking">Speaking</a><a class="current" href="/work-with-elle" aria-current="page">Services</a><a href="/starting-point">Starting Point</a><a href="/books-resources">Books &amp; Resources</a><a href="/work-with-elle#inquiry">Contact</a></nav></div></header>
@@ -26,13 +31,26 @@ footer{background:var(--deep);color:#e5dfd0;padding:22px 0;font-size:13px}.foote
 <a class="choice" href="/wealth-capacity"><h3>Wealth Capacity</h3><p><strong>You've worked hard for your money. Is it working hard for you?</strong></p><p>Learn how to develop the capacity to turn the money you make into lasting wealth and greater financial independence.</p><span class="go">Explore Wealth Capacity →</span></a>
 <a class="choice" href="/brand-authority-strategy"><h3>Brand &amp; Authority Development</h3><p><strong>Your expertise is exceptional. Are you leveraging everything it's worth?</strong></p><p>Your knowledge, reputation and experience are valuable assets. Learn how to position yourself so that your expertise creates opportunities beyond the work you're already doing.</p><span class="go">Explore Brand &amp; Authority →</span></a>
 </div></div></section>
-<section class="inquiry-section" id="inquiry"><div class="wrap inquiry-content"><h2>Let's begin with a conversation.</h2><p>Tell me what you've accomplished, what you'd like to make possible and what's standing between the two. I'll personally review your inquiry to determine whether my expertise is the right fit.</p>
-<form class="inquiry"><label for="interest">Area of interest</label><select id="interest" required><option value="">Select an area</option><option value="wealth">Wealth Capacity Consulting</option><option value="brand">Brand &amp; Authority Development</option><option value="speaking">Professional Speaking &amp; Workshops</option><option value="transition">Life Transitions &amp; Healing (Healing Without Bitterness™)</option><option value="permission">Permission to Find Your Way</option></select><label for="name">Your name</label><input required id="name" placeholder="Name" autocomplete="name"><label for="message">What prompted you to reach out?</label><textarea required id="message" placeholder="Tell me a little about what you would like to make possible."></textarea><button class="btn" type="submit">Connect With Elle</button><div class="notice" role="status">Submitting opens your email application with your inquiry ready to send.</div></form></div></section>
+<section class="inquiry-section" id="inquiry"><div class="wrap inquiry-content"><h2>Contact Elle</h2><p>Choose what brings you here, or select another topic in the form.</p>
+<div class="inquiry-paths" aria-label="Choose an inquiry topic">
+  <a href="/work-with-elle?interest=business#contact-form" data-interest="business">Business &amp; Wealth Development <span aria-hidden="true">→</span></a>
+  <a href="/work-with-elle?interest=starting-point#contact-form" data-interest="starting-point">Starting Point &amp; Life Transitions <span aria-hidden="true">→</span></a>
+</div>
+<form class="inquiry" id="contact-form"><label for="interest">Area of interest</label><select id="interest" required><option value="">Select an area</option><option value="business">Business &amp; Wealth Development</option><option value="starting-point">Starting Point &amp; Life Transitions</option><option value="wealth">Wealth Capacity Consulting</option><option value="brand">Brand &amp; Authority Development</option><option value="speaking">Professional Speaking &amp; Workshops</option><option value="transition">Life Transitions &amp; Healing (Healing Without Bitterness™)</option><option value="permission">Permission to Find Your Way</option></select><label for="name">Your name</label><input required id="name" placeholder="Name" autocomplete="name"><label for="message">What prompted you to reach out?</label><textarea required id="message" placeholder="Tell me a little about what you would like to make possible."></textarea><button class="btn" type="submit">Connect With Elle</button><div class="notice" role="status">Submitting opens your email application with your inquiry ready to send.</div></form></div></section>
 </main><footer><div class="wrap footer-inner"><span>© 2026 The Growth Consultancy by Elle Lundy</span><div class="footer-links"><a href="/">Home</a><a href="/books-resources">Books &amp; Resources</a><a href="/insights">Insights</a><a href="/starting-point">Starting Point</a></div></div></footer>
 <script>
 const params=new URLSearchParams(window.location.search);
 const interest=document.getElementById("interest");
-if(["wealth","brand","speaking","permission","transition"].includes(params.get("interest")))interest.value=params.get("interest");
+const requestedInterest=params.get("interest");
+if(Array.from(interest.options).some(option=>option.value===requestedInterest)) interest.value=requestedInterest;
+document.querySelectorAll(".inquiry-paths a").forEach(link=>{
+ link.addEventListener("click",event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+  event.preventDefault();
+  interest.value=link.dataset.interest;
+  document.getElementById("name").focus();
+ });
+});
 document.querySelector("form.inquiry").addEventListener("submit",function(e){
  e.preventDefault();
  const label=interest.options[interest.selectedIndex].text;
