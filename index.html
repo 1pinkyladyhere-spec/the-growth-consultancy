@@ -33,24 +33,22 @@ h1{font:400 clamp(2.25rem,4.15vw,4.65rem)/1.1 Georgia,"Times New Roman",serif;le
 .choices{padding:26px 0 37px}
 .choices-title{color:#84642b;font-size:11px;letter-spacing:.18em;font-weight:bold;margin:0 0 15px;text-transform:uppercase}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.path{position:relative;display:flex;flex-direction:column;gap:9px;min-height:172px;padding:23px 23px 22px 25px;background:var(--paper);border:1px solid var(--line);border-radius:14px;text-decoration:none;box-shadow:0 2px 10px rgba(20,61,48,.035);transition:box-shadow .18s,transform .18s,border-color .18s}
-.path:hover,.path:focus-visible{border-color:var(--gold);box-shadow:0 8px 26px rgba(20,61,48,.11);transform:translateY(-2px);outline-offset:3px}
-.path .topline{display:flex;align-items:center;gap:11px;color:var(--green)}
-.path .symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f0e8d5;flex:none;font-size:18px}
-.path h2{font:400 clamp(1.33rem,1.9vw,1.75rem)/1.18 Georgia,serif;letter-spacing:-.018em;margin:0}
-.path p{font-size:14px;line-height:1.5;margin:0;color:var(--muted);max-width:34ch}
-.path .arrow{position:absolute;bottom:14px;right:18px;color:#927037;font-size:21px;line-height:1}
-.path .detail{padding-right:15px}
-.path.starting{border-color:#d0b77d;background:#fffaf0}
-.path.starting p strong{color:var(--green);font-weight:700}
+.path{display:block;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:14px;text-decoration:none;box-shadow:0 2px 10px rgba(20,61,48,.035);transition:box-shadow .22s,transform .22s,border-color .22s}
+.path img{display:block;width:100%;height:auto;transition:filter .22s}
+.path:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(hover:hover){.path:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 26px rgba(20,61,48,.13)}.path:hover img{filter:brightness(1.06)}}
+.path:active{transform:scale(.99);border-color:var(--gold)}
+.path h2{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--green);font:400 clamp(1.25rem,1.8vw,1.44rem)/1.15 Georgia,serif;letter-spacing:-.02em;margin:16px 16px 7px}
+.path p{font-size:14px;line-height:1.45;margin:0 16px 18px;color:var(--muted)}
+.path .arrow{color:#927037;font-size:20px;line-height:1}
 footer{border-top:1px solid var(--line);padding:18px 0 22px;background:var(--cream);color:var(--muted);font-size:12px}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 footer .links{display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:920px){.head{align-items:flex-start;padding:16px 0;flex-direction:column;gap:7px}nav{gap:10px 17px}.hero{gap:26px}.portrait-frame{max-width:260px}.cards{gap:10px}.path{padding:18px 17px;min-height:196px}.path h2{font-size:1.35rem}}
-@media(max-width:650px){.wrap{width:calc(100% - 32px)}.head{min-height:auto;gap:5px;padding:13px 0}.brand{font-size:16px}nav{gap:6px 14px;font-size:12px}nav a{padding:5px 0}.hero{grid-template-columns:1fr 116px;gap:12px;padding:29px 0 27px}h1{font-size:clamp(1.68rem,6.1vw,2.3rem);line-height:1.16;margin-bottom:12px}.eyebrow{font-size:10px;margin-bottom:8px}.role{font-size:12px;line-height:1.42}.portrait-frame{width:116px;border-width:3px;box-shadow:0 0 0 5px rgba(227,201,143,.12)}.choices{padding:17px 0 25px}.choices-title{margin-bottom:10px}.cards{grid-template-columns:1fr;gap:9px}.path{min-height:auto;padding:13px 40px 13px 15px;gap:4px;border-radius:11px}.path .topline{gap:9px}.path .symbol{width:29px;height:29px;font-size:16px}.path h2{font-size:1.25rem}.path p{font-size:12px;max-width:none;padding-left:38px}.path .arrow{bottom:auto;top:50%;transform:translateY(-50%);right:13px}.path.starting p{font-size:12px}.path.starting .detail{padding-right:0}footer{padding:14px 0}}
+@media(max-width:920px){.head{align-items:flex-start;padding:16px 0;flex-direction:column;gap:7px}nav{gap:10px 17px}.hero{gap:26px}.portrait-frame{max-width:260px}.cards{gap:10px}.path h2{margin:12px 12px 6px;font-size:1.17rem}.path p{margin:0 12px 14px;font-size:13px}}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.head{min-height:auto;gap:5px;padding:13px 0}.brand{font-size:16px}nav{gap:6px 14px;font-size:12px}nav a{padding:5px 0}.hero{grid-template-columns:1fr 116px;gap:12px;padding:29px 0 27px}h1{font-size:clamp(1.68rem,6.1vw,2.3rem);line-height:1.16;margin-bottom:12px}.eyebrow{font-size:10px;margin-bottom:8px}.role{font-size:12px;line-height:1.42}.portrait-frame{width:116px;border-width:3px;box-shadow:0 0 0 5px rgba(227,201,143,.12)}.choices{padding:17px 0 25px}.choices-title{margin-bottom:10px}.cards{grid-template-columns:1fr;gap:9px}.path{border-radius:11px}.path h2{font-size:1.23rem;margin:11px 14px 4px}.path p{margin:0 14px 12px}footer{padding:14px 0}}
 @media(max-width:370px){.hero{grid-template-columns:1fr 88px}.portrait-frame{width:88px}h1{font-size:1.5rem}nav{gap:4px 10px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.path{transition:none}.path:hover,.path:focus-visible{transform:none}}
+@media(prefers-reduced-motion:reduce){.path,.path img{transition:none}.path:hover,.path:active{transform:none}}
 </style>
 <script defer src="/mobile-menu.js"></script>
 </head>
@@ -74,22 +72,25 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap}
       <h1 id="welcome-heading">Success is more than what you achieve. It's what your success makes possible.</h1>
       <p class="role">Professional Speaker, Author, Actor &amp; Consultant</p>
     </div>
-    <div class="portrait-frame"><img src="/Confident%20Professional%20in%20Green%20and%20Cream.png" alt="Portrait of Elle Lundy" width="600" height="600" fetchpriority="high"></div>
+    <div class="portrait-frame"><img src="/elle-lundy.webp" alt="Portrait of Elle Lundy" width="800" height="800" fetchpriority="high"></div>
   </div></section>
   <section class="choices" aria-labelledby="choices-heading"><div class="wrap">
     <p class="choices-title" id="choices-heading">How can I help you?</p>
     <div class="cards">
       <a class="path" href="/speaking" aria-label="Book Elle to Speak — professional speaking and workshops">
-        <div class="topline"><span class="symbol" aria-hidden="true">🎙</span><h2>Book Elle to Speak</h2></div>
-        <p class="detail">For event planners and organizations seeking an engaging keynote or workshop.</p><span class="arrow" aria-hidden="true">→</span>
+        <img src="/keynote-stage.webp" alt="" width="960" height="400">
+        <h2>Book Elle to Speak<span class="arrow" aria-hidden="true">→</span></h2>
+        <p>For event planners and organizations seeking an engaging keynote or workshop.</p>
       </a>
       <a class="path" href="/work-with-elle" aria-label="Business and Wealth Development services">
-        <div class="topline"><span class="symbol" aria-hidden="true">↗</span><h2>Business &amp; Wealth Development</h2></div>
-        <p class="detail">For business owners and professionals ready to build on what they've achieved.</p><span class="arrow" aria-hidden="true">→</span>
+        <img src="/valley-office.webp" alt="" width="960" height="400">
+        <h2>Business &amp; Wealth Development<span class="arrow" aria-hidden="true">→</span></h2>
+        <p>What could the success you've already built make possible for you?</p>
       </a>
       <a class="path starting" href="/starting-point" aria-label="Explore Starting Point for personal development and life transitions">
-        <div class="topline"><span class="symbol" aria-hidden="true">✧</span><h2>Starting Point</h2></div>
-        <p class="detail"><strong>You know there's more for you. Where do you begin?</strong> Navigate life changes, explore your ideas and find your own way forward.</p><span class="arrow" aria-hidden="true">→</span>
+        <img src="/garden-doors.webp" alt="" width="960" height="400">
+        <h2>Starting Point<span class="arrow" aria-hidden="true">→</span></h2>
+        <p>What if the next chapter of your life is the one you get to choose?</p>
       </a>
     </div>
   </div></section>
