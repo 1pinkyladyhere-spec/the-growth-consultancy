@@ -2,6 +2,16 @@
 (() => {
   const original = document.querySelector('header');
   if (!original) return;
+  // Expose the same shopping doorway in existing desktop and mobile navigation.
+  const desktopMenu = original.querySelector('nav');
+  if (desktopMenu && !desktopMenu.querySelector('a[href="/training-digital-resources"]')) {
+    const shop = document.createElement('a');
+    shop.href = '/training-digital-resources';
+    shop.textContent = 'Shop';
+    if (location.pathname.replace(/\.html$/, '') === shop.pathname) shop.setAttribute('aria-current', 'page');
+    const last = [...desktopMenu.querySelectorAll('a')].find(a => /^(Contact(?: Elle)?|Work With Elle)$/i.test(a.textContent.trim()));
+    if (last) last.before(shop); else desktopMenu.append(shop);
+  }
   const screen = matchMedia('(max-width: 760px)');
   const bar = document.createElement('div');
   const root = bar.attachShadow({mode:'open'});
@@ -40,6 +50,7 @@
       <a href="/work-with-elle">Business &amp; Wealth Development</a>
       <a href="/starting-point">Starting Point</a>
       <a href="/books-resources">Books &amp; Resources</a>
+      <a href="/training-digital-resources">Shop Business Tools &amp; Training</a>
       <a class="contact" href="/work-with-elle#inquiry">Contact Elle</a>
     </nav>`;
   const menu = root.querySelector('nav');
