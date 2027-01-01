@@ -12,6 +12,15 @@
     const last = [...desktopMenu.querySelectorAll('a')].find(a => /^(Contact(?: Elle)?|Work With Elle)$/i.test(a.textContent.trim()));
     if (last) last.before(shop); else desktopMenu.append(shop);
   }
+  // Events is a permanent doorway for both business and Starting Point workshops.
+  if (desktopMenu && !desktopMenu.querySelector('a[href="/events"]')) {
+    const events = document.createElement('a');
+    events.href = '/events';
+    events.textContent = 'Events';
+    if (location.pathname.replace(/\.html$/, '') === events.pathname) events.setAttribute('aria-current','page');
+    const contact = [...desktopMenu.querySelectorAll('a')].find(a => /^(Contact(?: Elle)?|Work With Elle)$/i.test(a.textContent.trim()));
+    if (contact) contact.before(events); else desktopMenu.append(events);
+  }
   const screen = matchMedia('(max-width: 760px)');
   const bar = document.createElement('div');
   const root = bar.attachShadow({mode:'open'});
@@ -51,6 +60,7 @@
       <a href="/starting-point">Starting Point</a>
       <a href="/books-resources">Books &amp; Resources</a>
       <a href="/training-digital-resources">Shop Business Tools &amp; Training</a>
+      <a href="/events">Events</a>
       <a class="contact" href="/work-with-elle#inquiry">Contact Elle</a>
     </nav>`;
   const menu = root.querySelector('nav');
